@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#34363b"><meta name="description" content="少しずつ、理想の自分に近づく自分磨きノート">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<title>My little glow up.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+:root{--bg:#eef0f1;--paper:#fbfbfa;--ink:#292b30;--muted:#777b83;--burgundy:#713d4b;--burgundy2:#9a6874;--line:#d9dce0;--dark:#34363b;--silver:#b8bdc4;--pale:#e3e5e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif}
+.wrap{max-width:850px;margin:auto;padding:18px 15px 44px}
+.hero{border:1px solid #cdd1d6;border-radius:5px;padding:24px 22px;background:linear-gradient(135deg,#e1e4e7 0%,#f7f7f6 58%,#e8e9eb 100%);box-shadow:0 8px 24px rgba(38,42,48,.06)}
+.kicker{font:600 10px "Cormorant Garamond",Georgia,serif;letter-spacing:.22em;color:var(--burgundy)}
+h1{font:500 clamp(34px,8vw,48px) "Cormorant Garamond",Georgia,serif;letter-spacing:-.035em;color:var(--burgundy);margin:8px 0 4px}
+.sub{font-size:12px;letter-spacing:.04em;color:#666b73;margin:0 0 20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar{height:5px;background:#cfd2d6;border-radius:0;overflow:hidden}.bar span{display:block;height:100%;background:var(--burgundy);width:0;transition:width .25s}
+.small{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tab,button{font:inherit;cursor:pointer}
+.tab{flex:1;padding:12px 8px;border:1px solid #cdd1d6;border-radius:3px;background:#f9f9f8;color:#535861;font-size:12px;font-weight:600;letter-spacing:.04em}
+.tab.active,.primary{background:var(--dark);color:#fff;border-color:var(--dark)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:16px;margin:10px 0;box-shadow:0 3px 12px rgba(40,43,48,.035)}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.eyebrow{font:600 10px "Cormorant Garamond",Georgia,serif;letter-spacing:.17em;color:var(--burgundy);font-weight:700}
+.cat{font-weight:600;font-size:14px;letter-spacing:.03em;margin-top:4px}
+.item{display:flex;gap:11px;padding:11px 1px;border-top:1px solid #eceef0;font-size:12px;line-height:1.7;align-items:flex-start}
+.item input{accent-color:var(--burgundy);width:16px;height:16px;flex:none;margin:3px 0 0}
+.done span{text-decoration:line-through;color:#92969c}
+.btn{border:1px solid #aeb3ba;background:#f2f3f4;color:#42464e;border-radius:3px;padding:9px 12px;font-size:11px}
+.primary{padding:11px 16px;border-radius:3px;border:1px solid var(--dark);font-weight:600;font-size:12px;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 10px}
+.hidden{display:none!important}
+.stat{background:#e4e6e8;border:1px solid #d1d4d8;border-radius:4px;padding:15px;margin:12px 0}
+.stampgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:13px 0}
+.stamp{aspect-ratio:1;border:1px solid #b9bec5;border-radius:50%;display:grid;place-items:center;color:#a5aab1;font:500 22px "Cormorant Garamond",serif;background:#f8f8f7}
+.stamp.filled{background:var(--burgundy);color:white;border:1px solid var(--burgundy)}
+.reward{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-top:1px solid #eceef0;font-size:12px}
+.reward button:disabled{opacity:.4;cursor:not-allowed}
+.foot{text-align:center;font:500 14px "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;color:var(--burgundy);margin-top:28px}
+h2{font-family:"Cormorant Garamond","Noto Serif JP",serif!important;color:var(--burgundy)}
+@media(min-width:650px){.wrap{padding-top:28px}.panel{padding:18px 20px}}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="kicker">A SMALL PROJECT FOR MYSELF</div><h1>My little glow up.</h1><p class="sub">少しずつ、理想の自分に近づく。</p><div class="bar"><span id="goalbar"></span></div><div class="row small" style="margin-top:7px"><span>FINAL GOALS</span><b id="goalprogress">0 / 0</b></div><div class="row" style="margin-top:13px"><b><span id="points">0</span> pt</b><span class="small">スタンプ <b id="stamps">0</b> 個</span></div></header>
+<nav class="tabs"><button class="tab active" data-page="goals">最終目標</button><button class="tab" data-page="daily">毎日の習慣</button><button class="tab" data-page="shop">ごほうび</button></nav>
+<section id="goals"><div class="row"><h2 style="font:500 25px Georgia;margin:12px 2px">Final goals</h2><span class="small">達成で +10 pt</span></div><div id="goalcards" class="grid"></div></section>
+<section id="daily" class="hidden"><div class="row"><h2 style="font:500 25px Georgia;margin:12px 2px">Daily routine</h2><span class="small" id="today"></span></div><div class="stat"><div class="row"><b>今日の達成率</b><b id="dailyprogress">0%</b></div><div class="bar" style="margin-top:8px"><span id="dailybar"></span></div><p class="small" id="stampmessage">今日の習慣を全部達成するとスタンプを1個GET！</p><button class="primary" id="claim" disabled>スタンプを押す</button></div><div id="dailycards" class="grid"></div><p class="small">※スタンプは1日1個。全部チェックしてボタンを押すと獲得できるよ。</p></section>
+<section id="shop" class="hidden"><h2 style="font:500 25px Georgia;margin:12px 2px">Reward shop</h2><div class="panel"><b>スタンプカード</b><div class="stampgrid" id="stampgrid"></div><div class="small" id="stampnote"></div></div><div class="panel"><b>ごほうびと交換</b><p class="small">ポイントを貯めて、自分へのごほうびと交換。</p><div id="rewards"></div></div><div class="panel"><b>ポイントの貯め方</b><p class="small">・毎日の習慣を全部達成してスタンプを押す：スタンプ1個</p><p class="small">・スタンプ10個：10 pt</p><p class="small">・最終目標を1つ達成：100 pt</p></div></section>
+<footer class="foot">ONE STEP AT A TIME</footer></main>
+<script>
+const goals=[
+{tag:"01 / HAIR",name:"ヘア",items:["理想の髪型・前髪を決める","自分に合うヘアケアを見つける","まとまりやツヤを意識したケアを身につける","自分でできるスタイリングを身につける"]},
+{tag:"02 / SKIN & CARE",name:"スキンケア・身だしなみ",items:["自分の肌に合うスキンケアを見つける","日焼け止めを習慣にする","リップ・ハンドケアを習慣化する","自分に合う眉の形を見つける"]},
+{tag:"03 / MAKEUP",name:"メイク",items:["自分に合うベースメイクを見つける","ナチュラルなアイメイクを練習する","似合うリップ・チークを見つける","自分らしい定番メイクを完成させる"]},
+{tag:"04 / FASHION",name:"ファッション",items:["理想のコーデを研究する","フレアデニム・スラックスを軸にする","質感の良いトップスを揃える","バッグ・靴・アクセサリーを整える","着回しできる定番コーデを作る"]},
+{tag:"05 / MY STYLE",name:"雰囲気・自分らしさ",items:["姿勢や立ち居振る舞いを意識する","落ち着いた話し方・言葉遣いを身につける","自分の好きなものや趣味を深める","親しみやすさと自分らしいかっこよさを両立する"]}];
+const daily=[
+{tag:"MORNING",name:"朝",items:["洗顔・保湿をする","日焼け止めを塗る","髪を整える","リップケアをする","服装・持ち物を確認する"]},
+{tag:"DAYTIME",name:"日中",items:["水分をとる","食事をきちんととる","姿勢をときどき整える","髪や服の乱れを軽く確認する"]},
+{tag:"MOVEMENT",name:"軽い運動・ケア",items:["無理のない範囲で軽い筋トレをする","気持ちいい範囲でストレッチをする"]},
+{tag:"NIGHT",name:"夜",items:["メイクをした日はやさしく落とす","洗顔・保湿をする","髪をやさしく乾かす","毛先を整えてケアする","ハンド・リップケアをする","明日の服や持ち物を準備する"]},
+{tag:"BEFORE SLEEP",name:"寝る前",items:["スマホから少し離れる","睡眠時間を確保する"]}];
+const rewards=[
+{name:"A little treat",detail:"お菓子をひとつ",cost:50},
+{name:"A refreshing sip",detail:"好きな飲み物をひとつ",cost:50},
+{name:"Stationery pick",detail:"文房具をひとつ",cost:100},
+{name:"A small find",detail:"お気に入りの雑貨をひとつ",cost:100},
+{name:"Karaoke time",detail:"カラオケに行く",cost:300},
+{name:"Beauty selection",detail:"コスメをひとつ",cost:300},
+{name:"Wardrobe update",detail:"服・バッグを買う",cost:500},
+{name:"Hair care day",detail:"美容院・ヘア用品",cost:500}
+];
+const key="glow-pwa-v1";let state;try{state=JSON.parse(localStorage.getItem(key))||{goals:[],daily:[],date:"",stamps:0,points:0,claimed:[],redeemed:[]}}catch(e){state={goals:[],daily:[],date:"",stamps:0,points:0,claimed:[],redeemed:[]}}
+const today=new Date().toLocaleDateString("sv-SE");if(state.date!==today){state.daily=[];state.date=today}function save(){localStorage.setItem(key,JSON.stringify(state));}
+const $=id=>document.getElementById(id);function all(data){return data.flatMap(g=>g.items)}
+function renderCards(target,data,type){$(target).innerHTML="";data.forEach(g=>{let card=document.createElement("article");card.className="panel";let head=document.createElement("div");head.className="head";head.innerHTML=`<div><div class="eyebrow">${g.tag}</div><div class="cat">${g.name}</div></div><span class="small">${g.items.filter(x=>state[type].includes(x)).length}/${g.items.length}</span>`;card.append(head);g.items.forEach(item=>{let label=document.createElement("label");label.className="item"+(state[type].includes(item)?" done":"");let input=document.createElement("input");input.type="checkbox";input.checked=state[type].includes(item);input.onchange=()=>{let arr=state[type];if(input.checked){arr.push(item);if(type==="goals"&&!state.claimed.includes(item)){state.claimed.push(item);state.points+=10}}else{arr.splice(arr.indexOf(item),1)}save();render();};let span=document.createElement("span");span.textContent=item;label.append(input,span);card.append(label)});$(target).append(card)})}
+function render(){renderCards("goalcards",goals,"goals");renderCards("dailycards",daily,"daily");let gt=all(goals),gc=gt.filter(x=>state.goals.includes(x)).length; $("goalprogress").textContent=gc+" / "+gt.length;$("goalbar").style.width=(gc/gt.length*100)+"%";$("points").textContent=state.points;$("stamps").textContent=state.stamps;$("today").textContent=today;let dt=all(daily),dc=dt.filter(x=>state.daily.includes(x)).length,p=Math.round(dc/dt.length*100);$("dailyprogress").textContent=p+"%";$("dailybar").style.width=p+"%";let claimedToday=state.stampDate===today;$("claim").disabled=dc!==dt.length||claimedToday;$("claim").textContent=claimedToday?"今日のスタンプ獲得済み ✓":"スタンプを押す";$("stampmessage").textContent=claimedToday?"今日のスタンプは獲得済み！また明日ね":dc===dt.length?"全部達成！スタンプを押してね":"全部チェックするとスタンプを獲得できます。";$("stampgrid").innerHTML="";for(let i=0;i<10;i++){let d=document.createElement("div");d.className="stamp"+(i<state.stamps%10?" filled":"");d.textContent=i<state.stamps%10?"●":"";$("stampgrid").append(d)}$("stampnote").textContent=`${state.stamps%10} / 10 個 · あと ${10-state.stamps%10} 個で 10 pt！`;let shop=$("rewards");shop.innerHTML="";rewards.forEach((r,i)=>{let row=document.createElement("div");row.className="reward";let span=document.createElement("span");span.innerHTML=`<span style="display:block;font-family:Georgia,serif;letter-spacing:.04em;color:#713d4b">${r.name}</span><span style="display:block;font-size:11px;color:#777b83;margin-top:3px">${r.detail}</span><span style="display:block;font-size:10px;color:#9a6874;margin-top:4px;letter-spacing:.08em">${r.cost} POINTS</span>`;let b=document.createElement("button");b.className="btn";b.textContent="交換";b.disabled=state.points<r.cost;b.onclick=()=>{if(state.points>=r.cost&&confirm(r.name+"と交換する？")){state.points-=r.cost;state.redeemed.push({name:r.name,date:today});save();render()}};row.append(span,b);shop.append(row)})}
+$("claim").onclick=()=>{if(state.stampDate===today)return;state.stamps++;state.stampDate=today;if(state.stamps%10===0)state.points+=10;save();render()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["goals","daily","shop"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.page))});
+save();render();
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
