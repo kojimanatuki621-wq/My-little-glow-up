@@ -1,10 +1,12 @@
 {
-  "name": "My little glow up.",
-  "short_name": "Glow up",
+  "name": "MY LIFE DESIGN.",
+  "short_name": "MY LIFE",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#eef0f1",
-  "theme_color": "#34363b",
+  "background_color": "#f4f1eb",
+  "theme_color": "#292a2e",
+  "description": "A personal system for shaping your life.",
   "icons": [
     {
       "src": "icon-192.png",
